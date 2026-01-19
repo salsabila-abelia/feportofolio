@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 import "./globals.css";
+import Header from "./components/header";
+import Footer from "./components/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const openSans = Open_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -19,15 +16,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${openSans.className} min-h-screen flex flex-col`}>
+        {/* HEADER */}
+        <Header />
+
+        {/* MAIN CONTENT */}
+        <div className="flex-1 bg-home bg-no-repeat bg-cover">
+          <div className="bg-brown w-full px-4 flex justify-center">
+            {children}
+          </div>
+        </div>
+
+        {/* FOOTER */}
+        <Footer />
       </body>
     </html>
   );
